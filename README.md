@@ -69,6 +69,7 @@ The build stops with a message if the paper or person does not exist.
 | `content/figures.yml` | Captions of the live figures |
 | `content/words.yml` | Buttons and labels |
 | `content/site.yml` | Menu, addresses, job titles, videos, quotes, partners |
+| `theme/static/logo-mark.svg`, `logo-badge.svg`, `icon.svg` | Logo: page header, page footer, browser tab. To change it, replace these three files |
 | `theme/` | Design: templates, `style.css`, and the simulations (`readout.js`, `figures.js`) |
 
 ## Publish

@@ -14,7 +14,7 @@
 {% set og = site.picture(og_image|default('group.webp')|string, 1200) %}
 <meta property="og:title" content="{{ title or tr(cfg.name) }}">
 <meta property="og:image" content="{{ base }}{{ og.src }}">
-<link rel="icon" href="{{ up }}static/icon.svg">
+<link rel="icon" href="{{ up }}static/icon.svg?{{ stamp }}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&family=STIX+Two+Text:ital,wght@0,400..700;1,400..700&display=swap">
@@ -24,7 +24,7 @@
 <body class="page-{{ page.split(':')[0] }}">
 <a class="skip" href="#main">{{ w('skip') }}</a>
 <header class="top">
-  <a class="logo" href="{{ url('home') }}" aria-label="{{ cfg.short_name }}, {{ w('home') }}"></a>
+  <a class="logo" href="{{ url('home') }}" aria-label="{{ cfg.short_name }}, {{ w('home') }}"><img src="{{ up }}static/logo-mark.svg?{{ stamp }}" width="54" height="54" alt=""><i></i></a>
   <nav class="menu" aria-label="{{ w('menu') }}">
     <button type="button" class="burger" aria-expanded="false" aria-controls="menu">{{ w('menu') }}</button>
     <ul id="menu">
@@ -49,7 +49,7 @@
   {% endif %}
   <div class="colophon">
     <div>
-      <a class="logo" href="{{ url('home') }}" aria-label="{{ cfg.short_name }}, {{ w('home') }}"></a>
+      <a class="badge" href="{{ url('home') }}" aria-label="{{ cfg.short_name }}, {{ w('home') }}"><img src="{{ up }}static/logo-badge.svg?{{ stamp }}" width="148" height="148" alt="" loading="lazy"></a>
       <p>{{ tr(cfg.name) }}</p>
     </div>
     <address>{% for l in cfg.address %}{{ l }}{% if not loop.last %}<br>{% endif %}{% endfor %}</address>
