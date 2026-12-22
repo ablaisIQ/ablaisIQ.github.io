@@ -1,0 +1,36 @@
+{% macro authors(ctx, p, most=99) %}
+{% set n = p.authors|length %}{% set cut = n > most + 2 %}
+{% for a in p.authors %}
+{% if not cut or loop.index <= most - 2 or a.person or loop.last %}
+<span{% if a.person %} class="us"{% endif %}>{{ a.initials }} {{ a.family }}</span>{{ ", " if not loop.last }}
+{%- elif loop.index == most - 1 %}<span class="etal">…</span>, {% endif %}
+{% endfor %}
+{% endmacro %}
+
+{% macro ref(p) %}
+{%- if p.journal is defined %}{{ p.journal }}{% if p.volume is defined %} <b>{{ p.volume }}</b>{% endif %}{% if p.pages is defined %}, {{ p.pages }}{% endif %} ({{ p.year }})
+{%- elif p.booktitle is defined %}<i>{{ p.booktitle }}</i>{% if p.publisher is defined %}, {{ p.publisher }}{% endif %} ({{ p.year }})
+{%- else %}arXiv:{{ p.eprint }} ({{ p.year }}){% endif -%}
+{% endmacro %}
+
+{% macro paper(p, w, most=99, tools=False) %}
+<h3>{% if p.url %}<a href="{{ p.url }}">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</h3>
+<p class="authors">{{ authors(None, p, most) }}</p>
+<p class="ref"><span>{{ ref(p) }}</span>
+{%- if tools %}
+{% if p.eprint and not p.preprint %} <a href="https://arxiv.org/abs/{{ p.eprint }}">arXiv</a>{% endif %}
+ <button type="button" data-bib="{{ p.key }}">{{ w('copy_bibtex') }}</button>
+{%- endif %}</p>
+{% endmacro %}
+
+{% macro portrait(p, pic, size=480) %}
+{% if p.photo %}{% set i = pic(p.photo, size, True) %}
+<img src="{{ i.src }}" width="{{ i.w }}" height="{{ i.h }}" alt="" loading="lazy">
+{% else %}
+<span class="vacuum" aria-hidden="true">|0⟩</span>
+{% endif %}
+{% endmacro %}
+
+{% macro caption(n, fig, tr, md, extra='') %}
+<figcaption><b>FIG. {{ n }}.</b> {{ md(tr(fig), 'figures.yml')|replace('<p>','')|replace('</p>','')|safe }} {{ extra }}</figcaption>
+{% endmacro %}

@@ -1,0 +1,40 @@
+{% extends 'base.html' %}{% import 'macros.html' as m %}
+{% block main %}
+<div class="wrap head">
+  <h1>{{ tr(cfg.menu.publications) }}</h1>
+</div>
+<div class="wrap">
+  <figure class="histo">
+    <div class="bars" role="group" aria-label="{{ w('per_year') }}">
+    {% set top = counts.values()|max %}
+    {% for y, n in counts.items() %}
+      <button type="button" data-year="{{ y }}" aria-pressed="false" aria-label="{{ y }}: {{ n }}" style="--h:{{ n / top }}"{% if not n %} disabled{% endif %}><i>{{ n or '' }}</i><b></b><span>{{ "’%02d"|format(y % 100) }}</span></button>
+    {% endfor %}
+    </div>
+    <figcaption><b>FIG. 1.</b> {{ w('per_year') }}</figcaption>
+  </figure>
+  <form class="filters" role="search" onsubmit="return false">
+    <label><span>{{ w('search') }}</span><input type="search" id="q" autocomplete="off"></label>
+    <label><span>{{ w('member') }}</span>
+      <select id="who">
+        <option value="">{{ w('everyone') }}</option>
+        <optgroup label="{{ w('current') }}">{% for p in site.people if p.papers %}<option value="{{ p.id }}">{{ p.name }} ({{ p.papers|length }})</option>{% endfor %}</optgroup>
+        <optgroup label="{{ w('former') }}">{% for g in site.alumni.values() %}{% for p in g if p.papers %}<option value="{{ p.id }}">{{ p.name }} ({{ p.papers|length }})</option>{% endfor %}{% endfor %}</optgroup>
+      </select></label>
+    <p aria-live="polite"><output id="count">{{ site.papers|length }}</output> <span id="noun" data-one="{{ w('paper') }}" data-many="{{ w('papers') }}">{{ w('papers') }}</span> <button type="button" id="clear" hidden>{{ w('clear') }}</button></p>
+  </form>
+  <p id="none" hidden>{{ w('none_found') }}</p>
+  {% for year, group in site.papers|groupby('year')|reverse %}
+  <section class="year" data-year="{{ year }}">
+    <h2>{{ year }}</h2>
+    <ul class="papers">
+    {% for p in group %}
+      <li id="{{ p.key }}" data-who="{% for a in p.authors if a.person %}{{ a.person.id }} {% endfor %}">{{ m.paper(p, w, 12, True) }}</li>
+    {% endfor %}
+    </ul>
+  </section>
+  {% endfor %}
+  <p><a class="more" href="{{ up }}publications.bib" download>{{ w('download_bib') }}</a></p>
+</div>
+<script>window.SQ={fr:{{ "true" if lang == "fr" else "false" }},bib:"{{ up }}publications.bib",copied:"{{ w('copied') }}"}</script>
+{% endblock %}

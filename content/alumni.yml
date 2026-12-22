@@ -1,0 +1,113 @@
+# Former members, by the position they held in the group.
+# `now` is what they did next. Leave it out if unknown.
+
+postdoc:
+  - name: Christian Andersen
+    now: {fr: "Professeur, QuTech, TU Delft", en: "Professor, QuTech, TU Delft"}
+  - name: Maxime Boissonneault
+    now: {fr: "Spécialiste HPC, Compute Canada", en: "HPC specialist, Compute Canada"}
+  - name: Udson Cabral Mendes
+    now: {fr: "Leader de l’équipe quantique, CMC Microsystems", en: "Quantum Team Leader, CMC Microsystems"}
+  - name: Marcus Da Silva
+    now: {fr: "Chercheur principal, Microsoft Quantum", en: "Principal Researcher, Microsoft Quantum"}
+  - name: Nicolas Didier
+    now: {fr: "Chercheur scientifique, Rigetti Computing", en: "Research scientist, Rigetti Computing"}
+  - name: Arne Grimsmo
+    now: {fr: "Conférencier, Université de Sydney & AWS Quantum", en: "Lecturer, University of Sydney & AWS Quantum"}
+  - name: Jonathan Gross
+    now: {fr: "Chercheur scientifique, Google Quantum AI", en: "Research scientist, Google Quantum AI"}
+  - name: Clemens Mueller
+    author: Müller     # surname as printed on papers
+    now: {fr: "Chercheur en applications, Zürich Instruments", en: "Application scientist, Zürich Instruments"}
+  - name: Shruti Puri
+    now: {fr: "Professeure, Yale University", en: "Professor, Yale University"}
+  - name: Farzad Qassemi
+    now: {fr: "Entrepreneur, AIQTECH", en: "Entrepreneur, AIQTECH"}
+  - name: Nicolas Quesada
+    now: {fr: "Chercheur scientifique, Xanadu", en: "Research scientist, Xanadu"}
+  - name: Alexandru Petrescu
+    now: {fr: "Assistant professeur, École des Mines - Paris", en: "Professor, École des Mines - Paris"}
+  - name: Joachim Cohen
+    now: {fr: "Chercheur scientifique, Alice & Bob", en: "Research scientist, Alice & Bob"}
+  - name: Matthew Woolley
+    now: {fr: "Conférencier senior, UNSW Sydney", en: "Senior lecturer, UNSW Sydney"}
+  - name: Adrian Parra-Rodriguez
+    now: {fr: "Stagiaire postdoctoral, Instituto de Física Fundamental - CSIC", en: "Postdoctoral fellow, Instituto de Física Fundamental - CSIC"}
+  - name: Manuel Muñoz Arias
+    author: Muñoz-Arias     # surname as printed on papers
+    now: {fr: "Stagiaire postdoctoral, Sandia National Laboratories", en: "Postdoctoral fellow, Sandia National Laboratories"}
+  - name: Cristóbal Lledó
+    now: {fr: "Stagiaire postdoctoral, Université du Chili", en: "Postdoctoral fellow, University of Chile"}
+  - name: Boris Varbanov
+    now: {fr: "Chercheur scientifique sénior, Riverlane", en: "Senior research scientist, Riverlane"}
+  - name: Alexander McDonald
+    now: {fr: "Chercheur scientifique, Nord Quantique", en: "Research scientist, Nord Quantique"}
+  - name: Tianrui Xu
+    now: {fr: "Chercheure scientifique, Nord Quantique", en: "Research scientist, Nord Quantique"}
+  - name: Benjamin Levitan
+    now: {fr: "Chercheur scientifique, Nord Quantique", en: "Research scientist, Nord Quantique"}
+
+phd:
+  - name: Jérôme Bourassa
+    now: {fr: "Entrepreneur, Qubic", en: "Founder, Qubic"}
+  - name: Baptiste Royer
+    now: {fr: "Stagiaire postdoctoral, Yale University", en: "Postdoctoral fellow, Yale University"}
+  - name: Kevin Lalumière
+    now: {fr: "Programmeur, Coveo", en: "Programmer, Coveo"}
+  - name: Louis Gaudreau
+    now: {fr: "Chercheur scientifique, NRC", en: "Research scientist, NRC"}
+  - name: Agustin Di Paolo
+    now: {fr: "Stagiaire postdoctoral, MIT", en: "Postdoctoral fellow, MIT"}
+  - name: Catherine Leroux
+    now: {fr: "Chercheuse scientifique, AWS", en: "Research scientist, AWS"}
+  - name: Ross Shillito
+    now: {fr: "Chercheur scientifique, Nord Quantique", en: "Research scientist, Nord Quantique"}
+  - name: Camille Le Calonnec
+    now: {fr: "Stage, Nord Quantique", en: "Internship, Nord Quantique"}
+  - name: Élie Genois
+    now: {fr: "Chercheur scientifique, Google Quantum AI", en: "Research scientist, Google Quantum AI"}
+  - name: Lautaro Labarca
+    now: {fr: "Chercheur scientifique, Nord Quantique", en: "Research scientist, Nord Quantique"}
+
+msc:
+  - name: Adam B. Bolduc
+    author: Bolduc     # surname as printed on papers
+  - name: Félix Beaudoin
+    now: {fr: "Directeur des technologies quantiques, Nanoacademic Technologies", en: "Director of Quantum Technology, Nanoacademic Technologies"}
+  - name: Vincent Bouliane
+  - name: Samuel Boutin
+    now: {fr: "Chercheur scientifique, Microsoft Quantum", en: "Research scientist, Microsoft Quantum"}
+  - name: Alexandre Choquette-Poitevin
+    now: {fr: "Responsable des partenariats - Canada, IBM Quantum", en: "Quantum Partnerships Canada, IBM Quantum"}
+  - name: Gabrielle Denhez
+  - name: Mathieu Lachapelle
+    now: {fr: "Étudiant au PhD, Université de Montréal", en: "PhD student, Université de Montréal"}
+  - name: Lucas St-Jean
+    now: {fr: "Programmeur, Giro inc.", en: "Programmer, Giro inc."}
+  - name: Maxime Béland
+  - name: Benjamin Groleau-Paré
+    author: Groleau-Paré     # surname as printed on papers
+    now: {fr: "Chercheur scientifique, Nord Quantique", en: "Research scientist, Nord Quantique"}
+  - name: Simon Richer
+    now: {fr: "Chercheur scientifique, Nord Quantique", en: "Research scientist, Nord Quantique"}
+
+visitor:
+  - name: Svend Krøjer Møller
+    author: Krøjer     # surname as printed on papers
+  - name: Ivan Iakoupov
+  - name: Ronan Gautier
+
+intern:
+  - name: Élie Bouffard
+  - name: Anthony Gandon
+  - name: Amit Munje
+  - name: Jayameenakshi Venkatraman
+    now: {fr: "Étudiante au PhD, Yale University", en: "PhD student, Yale University"}
+  - name: Adrien Moulinas
+  - name: Yufeng Bright Ye
+    now: {fr: "Étudiant au PhD, MIT", en: "PhD student, MIT"}
+  - name: Christian de Correc
+  - name: Philippe Gigon
+    now: {fr: "PhD à la TUM (Technische Universität München)", en: "PhD at TUM (Technische Universität München)"}
+  - name: Rémy Lyscar
+  - name: Odréanne Breton

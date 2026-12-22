@@ -1,0 +1,29 @@
+{% extends 'base.html' %}{% import 'macros.html' as m %}
+{% block main %}
+<article class="wrap person">
+  <div class="face">
+    {{ m.portrait(person, pic, 720) }}
+  </div>
+  <div class="prose">
+    <p class="crumb"><a href="{{ url('group') }}">{{ w('back_to_group') }}</a></p>
+    <h1>{{ person.name }}</h1>
+    <p class="role">{{ role(person) if not person.alumni else tr(person.now|default('')) }}</p>
+    {% if person.body.fr or person.body.en %}{{ body(person) }}{% endif %}
+    {% if person.links %}<ul class="links">{% for n, u in person.links.items() %}<li><a href="{{ u }}">{{ n }}</a></li>{% endfor %}</ul>{% endif %}
+    {% for part in ('interests', 'background') %}
+    {% if person[part] is defined and (person[part].fr or person[part].en) %}
+    {% set items = tr(person[part], person.source ~ ', ' ~ part) %}
+    <h2>{{ w(part) }}</h2>
+    {% if items|length > 1 %}<ul>{% for i in items %}<li>{{ i }}</li>{% endfor %}</ul>{% else %}<p>{{ items[0] }}</p>{% endif %}
+    {% endif %}
+    {% endfor %}
+  </div>
+</article>
+{% if person.papers %}
+<section class="wrap person-papers">
+  <h2>{{ w('with_group') }}</h2>
+  <ul class="papers">{% for p in person.papers[:12] %}<li>{{ m.paper(p, w, 8) }}</li>{% endfor %}</ul>
+  {% if person.papers|length > 12 %}<p><a class="more" href="{{ url('publications') }}?who={{ person.id }}">{{ w('all_papers') }} {{ person.papers|length }} {{ w('papers') }}</a></p>{% endif %}
+</section>
+{% endif %}
+{% endblock %}

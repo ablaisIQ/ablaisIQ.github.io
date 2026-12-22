@@ -1,0 +1,28 @@
+{% extends 'base.html' %}{% import 'macros.html' as m %}
+{% block main %}
+<div class="wrap head"><h1>{{ tr(cfg.menu.group) }}</h1></div>
+<ul class="wall">
+{% for p in site.people %}
+  <li><a href="{{ url('person:' + p.id) }}">{{ m.portrait(p, pic) }}<strong>{{ p.name }}</strong><span>{{ role(p) }}</span></a></li>
+{% endfor %}
+</ul>
+<section class="wrap" id="alumni">
+  <h2>{{ w('alumni') }}</h2>
+  <p class="lead">{{ w('alumni_lead') }}</p>
+  {% for g, label in cfg.alumni_groups.items() if site.alumni[g] %}
+  <div class="alumni">
+    <h3>{{ tr(label) }}</h3>
+    <ul>
+    {% for p in site.alumni[g] %}
+      <li><b>{% if p.page %}<a href="{{ url('person:' + p.id) }}">{{ p.name }}</a>{% elif p.papers %}<a href="{{ url('publications') }}?who={{ p.id }}">{{ p.name }}</a>{% else %}{{ p.name }}{% endif %}</b>{% if p.now is defined and p.now %}<span>{{ tr(p.now, p.source) }}</span>{% endif %}</li>
+    {% endfor %}
+    </ul>
+  </div>
+  {% endfor %}
+</section>
+{% set g = site.text.group %}
+<section class="places" id="env">
+  {% for ph in g.photos %}{% set i = pic(ph.file, 900) %}<img src="{{ i.src }}" width="{{ i.w }}" height="{{ i.h }}" alt="{{ tr(ph.alt) }}" loading="lazy">{% endfor %}
+</section>
+<section class="wrap prose columns">{{ body(g) }}</section>
+{% endblock %}

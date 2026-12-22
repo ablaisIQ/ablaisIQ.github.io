@@ -1,0 +1,29 @@
+{% extends 'base.html' %}{% import 'macros.html' as m %}
+{% block main %}
+<div class="wrap head">
+  <h1>{{ tr(site.cfg.menu.research) }}</h1>
+  <p class="lead">{{ w('live_note') }}</p>
+</div>
+{% for r in site.research %}
+<section class="wrap theme" id="{{ r.id[2:] }}">
+  <div class="prose">
+    <h2>{{ tr(r.title) }}</h2>
+    {{ body(r) }}
+  </div>
+  <figure class="fig">
+    <div class="plot"><canvas data-fig="{{ r.figure }}" role="img" aria-label="{{ tr(site.figures[r.figure])|striptags }}"></canvas></div>
+    <div class="knobs" data-for="{{ r.figure }}"></div>
+    {{ m.caption(loop.index, site.figures[r.figure], tr, md) }}
+  </figure>
+</section>
+{% endfor %}
+<section class="wrap" id="videos">
+  <h2>{{ w('videos') }}</h2>
+  <ul class="videos">
+  {% for v in cfg.videos %}
+    <li><a href="{{ v.url }}"><strong>{{ tr(v.title) }}</strong><span>{{ tr(v.note) }}</span></a></li>
+  {% endfor %}
+  </ul>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ up }}static/figures.js?{{ stamp }}" defer></script>{% endblock %}

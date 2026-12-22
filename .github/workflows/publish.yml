@@ -1,0 +1,50 @@
+# Builds the site and publishes it on GitHub Pages at every push to main.
+# To add a paper from the browser: Actions > Publish > Run workflow, and paste its DOI or arXiv number.
+name: Publish
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      paper:
+        description: DOI or arXiv number of a paper to add (several are fine, separated by spaces)
+        required: false
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency: publish
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Add the paper
+        if: inputs.paper != ''
+        env:
+          PAPER: ${{ inputs.paper }}
+        run: |
+          python squad.py add $PAPER
+          python squad.py build
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add content/publications.bib
+          git diff --cached --quiet || git commit -m "Add paper"
+          git push
+      - run: python squad.py build
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: public
+      - id: deploy
+        uses: actions/deploy-pages@v5

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if title %}{{ title }} | {{ cfg.short_name }}{% else %}{{ cfg.short_name }} | {{ tr(cfg.name) }}{% endif %}</title>
+<meta name="description" content="{% block description %}{{ tr(cfg.description) }}{% endblock %}">
+<meta name="theme-color" content="#F7F7F7">
+{% set base = cfg.url.rstrip('/') + '/' %}
+<link rel="canonical" href="{{ base }}{{ path }}">
+<link rel="alternate" hreflang="fr" href="{{ base }}{{ site.path_of(page, 'fr') }}">
+<link rel="alternate" hreflang="en" href="{{ base }}{{ site.path_of(page, 'en') }}">
+<link rel="alternate" type="application/atom+xml" href="{{ up }}{{ lang }}/feed.xml" title="{{ cfg.short_name }}">
+{% set og = site.picture(og_image|default('group.webp')|string, 1200) %}
+<meta property="og:title" content="{{ title or tr(cfg.name) }}">
+<meta property="og:image" content="{{ base }}{{ og.src }}">
+<link rel="icon" href="{{ up }}static/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&family=STIX+Two+Text:ital,wght@0,400..700;1,400..700&display=swap">
+<link rel="stylesheet" href="{{ up }}static/style.css?{{ stamp }}">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="page-{{ page.split(':')[0] }}">
+<a class="skip" href="#main">{{ w('skip') }}</a>
+<header class="top">
+  <a class="logo" href="{{ url('home') }}" aria-label="{{ cfg.short_name }}, {{ w('home') }}"></a>
+  <nav class="menu" aria-label="{{ w('menu') }}">
+    <button type="button" class="burger" aria-expanded="false" aria-controls="menu">{{ w('menu') }}</button>
+    <ul id="menu">
+    {% for id, m in cfg.menu.items() %}
+      <li><a href="{{ url(id) }}"{% if page == id %} aria-current="page"{% elif (page.startswith('person:') and id == 'group') or (page.startswith('news:') and id == 'news') %} aria-current="true"{% endif %}>{{ tr(m) }}</a></li>
+    {% endfor %}
+    </ul>
+  </nav>
+  <nav class="braket" aria-label="{{ w('language') }}">
+    <span aria-hidden="true">⟨</span><a href="{{ url(page, 'fr') }}" hreflang="fr" lang="fr" aria-label="Français"{% if lang == 'fr' %} aria-current="true"{% endif %}>fr</a><span aria-hidden="true">|</span><a href="{{ url(page, 'en') }}" hreflang="en" lang="en" aria-label="English"{% if lang == 'en' %} aria-current="true"{% endif %}>en</a><span aria-hidden="true">⟩</span>
+  </nav>
+</header>
+<main id="main">
+{% block main %}{% endblock %}
+</main>
+<footer class="foot">
+  {% if page != 'join' %}
+  <div class="invite">
+    <h2>{{ w('want_to_join') }}</h2>
+    <a class="button" href="{{ url('join') }}">{{ w('how_to_apply') }}</a>
+  </div>
+  {% endif %}
+  <div class="colophon">
+    <div>
+      <a class="logo" href="{{ url('home') }}" aria-label="{{ cfg.short_name }}, {{ w('home') }}"></a>
+      <p>{{ tr(cfg.name) }}</p>
+    </div>
+    <address>{% for l in cfg.address %}{{ l }}{% if not loop.last %}<br>{% endif %}{% endfor %}</address>
+    <ul>
+      <li><a class="mail" data-mail="{{ cfg.email|reverse }}" href="{{ url('join') }}">{{ w('write_us') }}</a></li>
+      {% for n, u in cfg.social.items() %}<li><a href="{{ u }}">{{ n }}</a></li>{% endfor %}
+      <li><a href="{{ up }}{{ lang }}/feed.xml">{{ w('feed') }}</a></li>
+    </ul>
+    <p class="copyright">© {{ today.year }} {{ cfg.short_name }}, {{ w('rights') }}</p>
+  </div>
+</footer>
+<script src="{{ up }}static/site.js?{{ stamp }}" defer></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

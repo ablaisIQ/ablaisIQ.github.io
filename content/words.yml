@@ -1,0 +1,72 @@
+# Every label used in the design, in both languages.
+
+skip:          {fr: Aller au contenu, en: Skip to content}
+menu:          {fr: Menu, en: Menu}
+language:      {fr: Langue, en: Language}
+home:          {fr: Accueil, en: Home}
+affiliation:   {fr: "Le groupe d’Alexandre Blais à l’Institut quantique, Université de Sherbrooke", en: "Alexandre Blais’s group at Institut quantique, Université de Sherbrooke"}
+
+# Home
+play:          {fr: Lecture, en: Play}
+pause:         {fr: Pause, en: Pause}
+time:          {fr: Temps, en: Time}
+lose_photon:   {fr: Perdre un photon, en: Lose a photon}
+photons_lost:  {fr: "Photons perdus :", en: "Photons lost:"}
+coherent:      {fr: État cohérent, en: Coherent state}
+cat2:          {fr: Chat à 2 pattes, en: 2-legged cat}
+cat3:          {fr: Chat à 3 pattes, en: 3-legged cat}
+cat4:          {fr: Chat à 4 pattes, en: 4-legged cat}
+between:       {fr: Entre deux chats, en: Between cats}
+our_research:  {fr: Notre recherche, en: Our research}
+panels_hint:   {fr: Glissez le curseur sur un panneau pour en varier le paramètre., en: Move across a panel to vary its parameter.}
+the_people:    {fr: Des gens de partout, à Sherbrooke, en: People from all over, in Sherbrooke}
+meet_team:     {fr: Rencontrer l’équipe, en: Meet the team}
+alumni_say:    {fr: Ce qu’en disent les anciens membres, en: What former members say}
+latest_papers: {fr: Publications récentes, en: Latest papers}
+landmarks:     {fr: Jalons, en: Landmarks}
+all_papers:    {fr: Voir les, en: See all}
+papers:        {fr: publications, en: papers}
+paper:         {fr: publication, en: paper}
+all_news:      {fr: Toutes les nouvelles, en: All news}
+want_to_join:  {fr: Envie de rejoindre le groupe?, en: Would you like to join the group?}
+how_to_apply:  {fr: Voir comment postuler, en: See how to apply}
+thanks:        {fr: Merci à nos partenaires, en: Thanks to our partners}
+
+# Research
+live_note:     {fr: Les figures de cette page sont calculées dans votre navigateur. Bougez les curseurs., en: The figures on this page are computed in your browser. Move the sliders.}
+videos:        {fr: Cours et conférences, en: Lectures and talks}
+
+# Publications
+search:        {fr: Chercher un titre, un auteur, une revue, en: Search titles, authors, journals}
+member:        {fr: Membre du groupe, en: Group member}
+everyone:      {fr: Tout le monde, en: Everyone}
+current:       {fr: Membres actuels, en: Current members}
+former:        {fr: Anciens membres, en: Former members}
+per_year:      {fr: Publications par année. Cliquez sur une barre pour filtrer., en: Papers per year. Click a bar to filter.}
+clear:         {fr: Tout afficher, en: Show all}
+none_found:    {fr: Aucune publication ne correspond., en: No paper matches.}
+copy_bibtex:   {fr: Copier BibTeX, en: Copy BibTeX}
+copied:        {fr: Copié, en: Copied}
+download_bib:  {fr: Télécharger la bibliographie (.bib), en: Download the bibliography (.bib)}
+others:        {fr: autres, en: more}
+
+# The group
+interests:     {fr: Intérêts de recherche, en: Research interests}
+background:    {fr: Parcours, en: Background}
+with_group:    {fr: Publications avec le groupe, en: Papers with the group}
+alumni:        {fr: Anciens membres, en: Former members}
+alumni_lead:   {fr: Ce qu’ils et elles ont fait ensuite., en: Where they went next.}
+back_to_group: {fr: Le groupe, en: The group}
+
+# News
+newer:         {fr: Plus récent, en: Newer}
+older:         {fr: Plus ancien, en: Older}
+the_paper:     {fr: L’article, en: The paper}
+feed:          {fr: Fil RSS, en: RSS feed}
+
+# Join
+documents:     {fr: À joindre, en: Please include}
+apply_online:  {fr: Postuler sur Academic Jobs Online, en: Apply on Academic Jobs Online}
+write_us:      {fr: Nous écrire, en: Write to us}
+find_us:       {fr: Nous trouver, en: Find us}
+rights:        {fr: Université de Sherbrooke, en: Université de Sherbrooke}

@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% set j = site.text.join %}
+{% block main %}
+<div class="wrap head"><h1>{{ tr(cfg.menu.join) }}</h1><p class="lead">{{ tr(j.intro) }}</p></div>
+<div class="wrap positions">
+{% for p in j.positions %}
+  <section>
+    <h2>{{ tr(p.title) }}</h2>
+    <div class="prose">
+      <p>{{ tr(p.text) }}</p>
+      {% if p.documents is defined %}<h3>{{ w('documents') }}</h3><ul>{% for d in tr(p.documents) %}<li>{{ d }}</li>{% endfor %}</ul>{% endif %}
+      {% if p.apply == 'email' %}<p><a class="button mail show" data-mail="{{ cfg.email|reverse }}" href="#where">{{ w('write_us') }}</a></p>
+      {% else %}<p><a class="button" href="{{ p.apply }}">{{ w('apply_online') }}</a></p>{% endif %}
+    </div>
+  </section>
+{% endfor %}
+  <div class="prose">{{ body(j) }}</div>
+</div>
+<section class="find" id="where">
+  {% set i = pic('places/building.webp', 1400) %}
+  <img src="{{ i.src }}" width="{{ i.w }}" height="{{ i.h }}" alt="" loading="lazy">
+  <div>
+    <h2>{{ w('find_us') }}</h2>
+    <address>{% for l in cfg.address %}{{ l }}{% if not loop.last %}<br>{% endif %}{% endfor %}</address>
+    <p><a class="mail show" data-mail="{{ cfg.email|reverse }}" href="#where">{{ w('write_us') }}</a></p>
+  </div>
+</section>
+{% endblock %}

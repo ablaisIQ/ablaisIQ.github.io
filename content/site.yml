@@ -1,0 +1,93 @@
+# Names, contact details and every short piece of text in the design.
+# Wherever there are two languages, they sit side by side: {fr: …, en: …}
+
+url: https://circuitqedsherbrooke.ca
+short_name: TheSQuaD
+name:
+  fr: Théorie des circuits quantiques supraconducteurs
+  en: Theory of superconducting quantum devices
+description:
+  fr: Groupe de recherche d’Alexandre Blais, Institut quantique, Université de Sherbrooke. Électrodynamique quantique en circuit, information quantique et optique quantique.
+  en: Alexandre Blais’s research group at Institut quantique, Université de Sherbrooke. Circuit quantum electrodynamics, quantum information and quantum optics.
+
+email: circuitqed@usherbrooke.ca
+address: [Institut quantique, "2500, boul. de l’Université, pavillon D9", Sherbrooke (Québec)  J1K 2R1]
+social:
+  X: https://x.com/TheSQuaD_IQ
+  LinkedIn: https://www.linkedin.com/in/alexandre-blais-3b4512201/
+
+# The menu. `slug` is the address of the page; these match the previous site so old links keep working.
+menu:
+  research:     {fr: Recherche,    en: Research,     slug: {fr: la-recherche-dans-notre-groupe, en: research-in-our-group}}
+  publications: {fr: Publications, en: Publications, slug: {fr: publications, en: publications}}
+  group:        {fr: Le groupe,    en: The group,    slug: {fr: a-propos, en: about-us}}
+  news:         {fr: Nouvelles,    en: News,         slug: {fr: nouvelles, en: news}}
+  join:         {fr: Nous joindre, en: Join us,      slug: {fr: nous-joindre, en: contact-us}}
+
+# Old addresses that should lead to a page of this site.
+redirects:
+  fr/actualites: news
+  fr/introduction-a-linformatique-quantique: research
+  en/introduction-to-quantum-computing: research
+
+# Job titles, in the order they appear on the group page.
+# In French, the second form is used for people whose file says `feminine: true`.
+roles:
+  professor:   {fr: [Professeur, Professeure], en: Professor}
+  scientist:   {fr: [Professionnel de recherche, Professionnelle de recherche], en: Research scientist}
+  postdoc:     {fr: [Stagiaire postdoctoral, Stagiaire postdoctorale], en: Postdoctoral fellow}
+  phd:         {fr: [Étudiant au doctorat, Étudiante au doctorat], en: PhD student}
+  msc:         {fr: [Étudiant à la maîtrise, Étudiante à la maîtrise], en: MSc student}
+  intern:      {fr: [Stagiaire, Stagiaire], en: Intern}
+  developer:   {fr: [Développeur QuTiP, Développeuse QuTiP], en: QuTiP developer}
+  coordinator: {fr: [Coordonnateur à la recherche, Coordonnatrice à la recherche], en: Research coordinator}
+
+alumni_groups:
+  postdoc: {fr: Stages postdoctoraux, en: Postdoctoral fellows}
+  phd:     {fr: Doctorat, en: PhD}
+  msc:     {fr: Maîtrise, en: MSc}
+  visitor: {fr: Doctorat (séjour), en: Visiting PhD students}
+  intern:  {fr: Stages, en: Interns}
+
+videos:
+  - title: {fr: "Calcul quantique avec des qubits supraconducteurs, partie 1", en: "Quantum computing with superconducting qubits, part 1"}
+    note:  {fr: École d’été, en anglais, en: Summer school lecture, in English}
+    url: https://www.youtube.com/watch?v=KOZCPl_DyDU
+  - title: {fr: "Calcul quantique avec des qubits supraconducteurs, partie 2", en: "Quantum computing with superconducting qubits, part 2"}
+    note:  {fr: École d’été, en anglais, en: Summer school lecture, in English}
+    url: https://www.youtube.com/watch?v=t5nxusm_Umk
+  - title: {fr: Alexandre Blais au Bistro Brain, en: Alexandre Blais at Bistro Brain}
+    note:  {fr: Grand public, en: For a general audience}
+    url: https://www.youtube.com/watch?v=GUjqjSv1ZIk
+  - title: {fr: "Alexandre Blais au Cœur des sciences, UQAM", en: "Alexandre Blais at Cœur des sciences, UQAM"}
+    note:  {fr: Grand public, en: For a general audience}
+    url: https://www.youtube.com/watch?v=XkGaitu3EbI
+
+quotes:
+  - name: Shruti Puri
+    photo: people/shruti-puri.jpg
+    role: {fr: "Postdoctorat, maintenant professeure à Yale University", en: "Postdoc, now professor at Yale University"}
+    text:
+      fr: Travailler dans le groupe d’Alexandre a eu un impact important sur ma carrière. Sa confiance, sa patience et ses encouragements m’ont fait sortir de ma coquille et m’ont permis de devenir une chercheuse confiante.
+      en: Working in Alexandre’s group has had a profound impact on my career. His trust, patience, and encouragement brought me out of my shell and allowed me to grow as a confident researcher.
+  - name: Catherine Leroux
+    photo: people/catherine-leroux.jpg
+    role: {fr: "PhD, maintenant Research scientist chez Amazon Web Services", en: "PhD, now research scientist at Amazon Web Services"}
+    text:
+      fr: C’est le groupe idéal pour pousser sa créativité au maximum tout en ayant accès à tous les outils nécessaires.
+      en: "It’s the ideal group to push your creativity to the limit, while having access to all the necessary tools."
+  - name: Baptiste Royer
+    photo: people/baptiste-royer.jpg
+    role: {fr: "PhD, maintenant professeur à l’Université de Sherbrooke", en: "PhD, now professor at Université de Sherbrooke"}
+    text:
+      fr: Alexandre instille une ambiance d’équipe où la collaboration est encouragée. […] J’ai eu l’opportunité de collaborer avec plusieurs groupes expérimentaux de calibre international sur des projets excitants.
+      en: Alexandre instills a team atmosphere where collaboration is encouraged. […] I had the opportunity to collaborate with several world-class experimental groups on exciting projects.
+
+partners:
+  - {name: Gouvernement du Québec, logo: partners/quebec.png, url: "https://www.economie.gouv.qc.ca/"}
+  - {name: Apogée Canada / Canada First Research Excellence Fund, logo: partners/cfref.png, url: "https://www.cfref-apogee.gc.ca/"}
+  - {name: Quantum Systems Accelerator, logo: partners/qsa.png, url: "https://quantumsystemsaccelerator.org/"}
+  - {name: Army Research Office, logo: partners/aro.png, url: "https://arl.devcom.army.mil/"}
+  - {name: CRSNG / NSERC, logo: partners/nserc.png, url: "https://www.nserc-crsng.gc.ca/"}
+  - {name: IARPA, logo: partners/iarpa.png, url: "https://www.iarpa.gov/"}
+  - {name: CIFAR, logo: partners/cifar.png, url: "https://cifar.ca/"}

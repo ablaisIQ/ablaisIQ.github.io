@@ -1,0 +1,26 @@
+# Captions of the live figures. HTML is allowed: <i>x</i>, <sub>…</sub>, <sup>…</sup>
+# [text](@key) links to a paper, as everywhere else.
+
+wigner:
+  fr: Fonction de Wigner <i>W</i>(<i>x</i>, <i>p</i>) d’un résonateur micro-ondes. Un état cohérent de cinq photons évolue sous l’hamiltonien Kerr <i>H</i> = (<i>ħK</i>/2) <i>a</i><sup>†2</sup><i>a</i><sup>2</sup>. À <i>Kt</i> = 2π/<i>q</i>, il devient un chat de Schrödinger à <i>q</i> pattes. Bleu, positif; rouge, négatif. Calculée en direct dans votre navigateur.
+  en: Wigner function <i>W</i>(<i>x</i>, <i>p</i>) of a microwave resonator. A five-photon coherent state evolves under the Kerr Hamiltonian <i>H</i> = (<i>ħK</i>/2) <i>a</i><sup>†2</sup><i>a</i><sup>2</sup>. At <i>Kt</i> = 2π/<i>q</i> it becomes a <i>q</i>-legged Schrödinger cat. Blue is positive, red is negative. Computed live in your browser.
+
+panels:
+  fr: Quatre thèmes, quatre calculs. (a) Niveaux d’énergie d’un qubit de charge devenant transmon. (b) Lecture dispersive. (c) Dédoublement de Rabi du vide. (d) Deux spins couplés par un résonateur.
+  en: Four themes, four calculations. (a) Energy levels of a charge qubit turning into a transmon. (b) Dispersive readout. (c) Vacuum Rabi splitting. (d) Two spins coupled through a resonator.
+
+transmon:
+  fr: Niveaux d’énergie d’un circuit supraconducteur en fonction de la charge <i>n<sub>g</sub></i>, en unités de √(8<i>E<sub>J</sub>E<sub>C</sub></i>). Quand <i>E<sub>J</sub></i>/<i>E<sub>C</sub></i> augmente, les niveaux s’aplatissent et le qubit devient insensible au bruit de charge, au prix d’un peu d’anharmonicité. C’est le [transmon](@Koch2007charge).
+  en: Energy levels of a superconducting circuit against offset charge <i>n<sub>g</sub></i>, in units of √(8<i>E<sub>J</sub>E<sub>C</sub></i>). As <i>E<sub>J</sub></i>/<i>E<sub>C</sub></i> grows, the levels flatten and the qubit stops feeling charge noise, at the cost of some anharmonicity. This is the [transmon](@Koch2007charge).
+
+readout:
+  fr: "Lecture dispersive. En haut, le champ du résonateur suit un chemin différent selon l’état du qubit, |0⟩ en bleu ou |1⟩ en rouge; les cercles montrent le bruit du vide. En bas, histogrammes de 600 mesures homodynes simulées par état. Détecteur idéal, relaxation du qubit négligée, amplitude de pompe fixe : le meilleur choix aux temps longs est 2<i>χ</i> = <i>κ</i>."
+  en: "Dispersive readout. Top, the resonator field follows a different path for qubit state |0⟩, blue, and |1⟩, red; circles show vacuum noise. Bottom, histograms of 600 simulated homodyne measurements per state. Ideal detector, no qubit relaxation, fixed drive amplitude: at long times the best choice is 2<i>χ</i> = <i>κ</i>."
+
+rabi:
+  fr: Transmission d’un résonateur pendant qu’on accorde un qubit à travers sa résonance, avec <i>γ</i> = <i>κ</i>. Quand le couplage <i>g</i> dépasse les pertes, les deux raies s’évitent et se séparent de 2<i>g</i>. Lumière et matière ne font plus qu’un, comme [observé en 2004](@Wallraff2004strong).
+  en: Transmission of a resonator while a qubit is tuned through its resonance, with <i>γ</i> = <i>κ</i>. When the coupling <i>g</i> exceeds the losses, the two lines avoid each other and split by 2<i>g</i>. Light and matter hybridize, as [observed in 2004](@Wallraff2004strong).
+
+hybrid:
+  fr: Deux spins distants échangent une excitation par un résonateur. À la résonance, un vrai photon fait le voyage. Loin de la résonance, Δ ≫ <i>g</i>, le photon n’est plus que virtuel et les spins s’échangent directement l’excitation, au rythme <i>g</i><sup>2</sup>/Δ.
+  en: Two distant spins exchange an excitation through a resonator. On resonance, a real photon makes the trip. Far from resonance, Δ ≫ <i>g</i>, the photon is only virtual and the spins swap the excitation directly, at a rate <i>g</i><sup>2</sup>/Δ.

@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block main %}
+<div class="wrap head"><h1>{{ tr(cfg.menu.news) }}</h1></div>
+<div class="wrap newslist">
+{% for n in site.news %}
+  <article>
+    {% if n.image %}{% set i = pic(n.image, 640) %}<a href="{{ url('news:' + n.id) }}" tabindex="-1" aria-hidden="true"><img src="{{ i.src }}" width="{{ i.w }}" height="{{ i.h }}" alt="" loading="lazy"{% if n.image.suffix == '.png' %} class="chart"{% endif %}></a>{% endif %}
+    <div>
+      <h2><a href="{{ url('news:' + n.id) }}">{{ tr(n.title, n.source) }}</a></h2>
+      <time datetime="{{ n.date }}">{{ date(n.date) }}</time>
+      <p>{{ body(n)|striptags|truncate(260) }}</p>
+    </div>
+  </article>
+{% endfor %}
+</div>
+{% endblock %}

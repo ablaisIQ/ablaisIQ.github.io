@@ -1,0 +1,114 @@
+{% extends 'base.html' %}{% import 'macros.html' as m %}
+{% set home = site.text.home %}
+{% block main %}
+<section class="hero" id="hero">
+  <canvas id="wigner" role="img" aria-label="{{ tr(site.figures.wigner)|striptags }}"></canvas>
+  <div class="hero-text">
+    <h1>{{ tr(cfg.name) }}</h1>
+    <p>{{ w('affiliation') }}</p>
+  </div>
+  <figure class="hero-fig">
+    <div class="clock" data-words='{{ {"1": w("coherent"), "2": w("cat2"), "3": w("cat3"), "4": w("cat4"), "0": w("between"), "play": w("play"), "pause": w("pause")}|tojson }}'>
+      <div class="clock-head">
+        <output id="state">{{ w('cat2') }}</output>
+        <span class="buttons">
+          <button type="button" id="jump">{{ w('lose_photon') }}</button>
+          <button type="button" id="play" aria-pressed="false">{{ w('pause') }}</button>
+        </span>
+      </div>
+      <input type="range" id="time" min="0" max="1" step="0.0005" value="0.5" aria-label="{{ w('time') }}, Kt/2π">
+      <div class="ticks">
+        {% for label, v in [('0', 0), ('¼', 0.25), ('⅓', 1/3), ('½', 0.5), ('⅔', 2/3), ('¾', 0.75), ('1', 1)] %}
+        <button type="button" data-t="{{ v }}" style="--t:{{ v }}" aria-label="Kt/2π = {{ label }}">{{ label }}</button>
+        {% endfor %}
+      </div>
+      <p class="axis"><i>Kt</i>/2π</p>
+    </div>
+    {{ m.caption(1, site.figures.wigner, tr, md) }}
+  </figure>
+</section>
+
+<section class="wrap research">
+  <div class="lead">{{ body(home) }}</div>
+  <h2 class="sr">{{ w('our_research') }}</h2>
+  <figure class="panels">
+    <div class="grid4">
+    {% for r in site.research %}
+      <a class="panel" href="{{ url('research') }}#{{ r.id[2:] }}">
+        <span class="plot"><canvas data-fig="{{ r.figure }}" data-mini></canvas><span class="letter" aria-hidden="true">({{ 'abcdef'[loop.index0] }})</span></span>
+        <strong>{{ tr(r.title) }}</strong>
+        <span>{{ tr(r.summary) }}</span>
+      </a>
+    {% endfor %}
+    </div>
+    {{ m.caption(2, site.figures.panels, tr, md, w('panels_hint')) }}
+  </figure>
+</section>
+
+<section class="dark">
+  <div class="team">
+    <div class="team-text">
+      <h2>{{ w('the_people') }}</h2>
+      <a class="button" href="{{ url('group') }}">{{ w('meet_team') }}</a>
+    </div>
+    {% set g = pic('group.webp', 1800) %}
+    <img src="{{ g.src }}" width="{{ g.w }}" height="{{ g.h }}" alt="{{ tr({'fr': 'Les membres du groupe devant un tableau noir, à l’Institut quantique', 'en': 'The group members in front of a blackboard at Institut quantique'}) }}" loading="lazy">
+  </div>
+  <div class="quotes wrap">
+    <h2 class="sr">{{ w('alumni_say') }}</h2>
+    {% for q in cfg.quotes %}{% set i = pic(q.photo, 160, True) %}
+    <figure>
+      <blockquote>{{ tr(q.text) }}</blockquote>
+      <figcaption><img src="{{ i.src }}" width="56" height="56" alt="" loading="lazy"><span><b>{{ q.name }}</b><br>{{ tr(q.role) }}</span></figcaption>
+    </figure>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="wrap two">
+  <div>
+    <h2>{{ w('latest_papers') }}</h2>
+    <ul class="papers">
+      {% for p in site.papers[:5] %}<li>{{ m.paper(p, w, 6) }}</li>{% endfor %}
+    </ul>
+    <p><a class="more" href="{{ url('publications') }}">{{ w('all_papers') }} {{ site.papers|length }} {{ w('papers') }}</a></p>
+  </div>
+  <div>
+    <h2>{{ w('landmarks') }}</h2>
+    <ul class="papers big">
+      {% for k in home.landmarks %}{% set p = site.bib[k] %}
+      <li><span class="yr">{{ p.year }}</span><div>{{ m.paper(p, w, 6) }}</div></li>{% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>{{ tr(cfg.menu.news) }}</h2>
+  <div class="newsgrid">
+    {% for n in site.news[:4] %}
+    <article>
+      {% if n.image %}{% set i = pic(n.image, 900 if loop.first else 480) %}<a href="{{ url('news:' + n.id) }}" tabindex="-1" aria-hidden="true"><img src="{{ i.src }}" width="{{ i.w }}" height="{{ i.h }}" alt="" loading="lazy"{% if n.image.suffix == '.png' %} class="chart"{% endif %}></a>{% endif %}
+      <div>
+        <h3><a href="{{ url('news:' + n.id) }}">{{ tr(n.title, n.source) }}</a></h3>
+        <time datetime="{{ n.date }}">{{ date(n.date) }}</time>
+        {% if loop.first %}<p>{{ body(n)|striptags|truncate(230) }}</p>{% endif %}
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  <p><a class="more" href="{{ url('news') }}">{{ w('all_news') }}</a></p>
+</section>
+
+<section class="wrap partners">
+  <h2>{{ w('thanks') }}</h2>
+  <ul>
+  {% for p in cfg.partners %}{% set i = pic(p.logo, 400) %}
+    <li><a href="{{ p.url }}"><img src="{{ i.src }}" width="{{ i.w }}" height="{{ i.h }}" alt="{{ p.name }}" loading="lazy"></a></li>
+  {% endfor %}
+  </ul>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ up }}static/wigner.js?{{ stamp }}" defer></script>
+<script src="{{ up }}static/figures.js?{{ stamp }}" defer></script>
+{% endblock %}

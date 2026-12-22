@@ -1,0 +1,22 @@
+{% extends 'base.html' %}{% import 'macros.html' as m %}
+{% block description %}{{ body(post)|striptags|truncate(180) }}{% endblock %}
+{% block main %}
+<article class="wrap post">
+  <header>
+    <p class="crumb"><a href="{{ url('news') }}">{{ tr(cfg.menu.news) }}</a></p>
+    <h1>{{ title }}</h1>
+    <time datetime="{{ post.date }}">{{ date(post.date) }}</time>
+  </header>
+  {% if post.image %}{% set i = pic(post.image, 1200) %}<img src="{{ i.src }}" width="{{ i.w }}" height="{{ i.h }}" alt="{{ tr(post.alt) if post.alt is defined else '' }}">{% endif %}
+  <div class="prose">
+    {{ body(post) }}
+    {% if post.paper is defined %}
+    <aside><h2>{{ w('the_paper') }}</h2><div class="papers"><div>{{ m.paper(site.bib[post.paper], w, 10) }}</div></div></aside>
+    {% endif %}
+  </div>
+</article>
+<nav class="wrap nextprev">
+  {% if older %}<a href="{{ url('news:' + older.id) }}"><span>{{ w('older') }}</span>{{ tr(older.title) }}</a>{% endif %}
+  {% if newer %}<a href="{{ url('news:' + newer.id) }}"><span>{{ w('newer') }}</span>{{ tr(newer.title) }}</a>{% endif %}
+</nav>
+{% endblock %}

@@ -1,0 +1,4 @@
+Jinja2>=3
+PyYAML>=6
+markdown-it-py>=2
+Pillow>=9
