@@ -1,5 +1,7 @@
 # Builds the site and publishes it on GitHub Pages at every push to main.
 # To add a paper from the browser: Actions > Publish > Run workflow, and paste its DOI or arXiv number.
+#
+# The long codes after @ fix the exact version of each action (named at the end of the line).
 name: Publish
 on:
   push:
@@ -10,28 +12,25 @@ on:
         description: DOI or arXiv number of a paper to add (several are fine, separated by spaces)
         required: false
 
-permissions:
-  contents: write
-  pages: write
-  id-token: write
+permissions: {}
 
 concurrency: publish
 
 jobs:
-  publish:
+  # Runs only when a paper is given. The only job that may change the repository.
+  add-paper:
+    if: inputs.paper != ''
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+    permissions:
+      contents: write
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.13"
           cache: pip
       - run: pip install -r requirements.txt
       - name: Add the paper
-        if: inputs.paper != ''
         env:
           PAPER: ${{ inputs.paper }}
         run: |
@@ -42,9 +41,31 @@ jobs:
           git add content/publications.bib
           git diff --cached --quiet || git commit -m "Add paper"
           git push
+
+  publish:
+    needs: add-paper
+    if: ${{ !cancelled() && needs.add-paper.result != 'failure' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.ref_name }} # the newest commit, so that a paper just added is included
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
       - run: python squad.py build
-      - uses: actions/upload-pages-artifact@v5
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: public
       - id: deploy
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

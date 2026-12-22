@@ -3,7 +3,7 @@
 You edit text files in `content/`. One script, `squad.py`, turns them into the site in both languages.
 
 ```
-python -m pip install -r requirements.txt    # once (Python 3.10 or newer)
+python -m pip install -r requirements.txt    # once (Python 3.11 or newer)
 python squad.py serve                        # preview at http://localhost:8000
 ```
 
@@ -70,6 +70,7 @@ The build stops with a message if the paper or person does not exist.
 | `content/words.yml` | Buttons and labels |
 | `content/site.yml` | Menu, addresses, job titles, videos, quotes, partners |
 | `theme/static/logo-mark.svg`, `logo-badge.svg`, `icon.svg` | Logo: page header, page footer, browser tab. To change it, replace these three files |
+| `theme/static/fonts/` | The two typefaces, served from the site itself so that visitors contact no other server |
 | `theme/` | Design: templates, `style.css`, and the simulations (`readout.js`, `figures.js`) |
 
 ## Publish
@@ -81,3 +82,7 @@ You can do it all from a browser: edit files on github.com, or add a paper with 
 The site is plain files, so any other web server works too: `python squad.py build` writes everything to `public/`.
 
 To move it to circuitqedsherbrooke.ca, enter that name under **Settings > Pages > Custom domain** and point the domain's DNS to GitHub. Until then, search engines are told that the addresses on circuitqedsherbrooke.ca are the official ones (`url` in `content/site.yml`).
+
+## Software updates
+
+The versions of everything the site is built with are fixed, in `requirements.txt` and in `.github/workflows/publish.yml`, so nothing changes until you decide to. Once a year or so, or if GitHub warns that something is out of date, raise the numbers, check the preview, and push.

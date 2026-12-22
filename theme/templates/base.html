@@ -15,9 +15,9 @@
 <meta property="og:title" content="{{ title or tr(cfg.name) }}">
 <meta property="og:image" content="{{ base }}{{ og.src }}">
 <link rel="icon" href="{{ up }}static/icon.svg?{{ stamp }}">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&family=STIX+Two+Text:ital,wght@0,400..700;1,400..700&display=swap">
+<link rel="preload" href="{{ up }}static/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ up }}static/fonts/stix-two-text-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ up }}static/fonts/fonts.css?{{ stamp }}">
 <link rel="stylesheet" href="{{ up }}static/style.css?{{ stamp }}">
 <script>document.documentElement.classList.add('js')</script>
 </head>

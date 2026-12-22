@@ -1,4 +1,8 @@
-Jinja2>=3
-PyYAML>=6
-markdown-it-py>=2
-Pillow>=9
+# Exact versions, so that an update elsewhere can never break the site.
+# To update: change the numbers, run "python squad.py build", and look at the preview.
+Jinja2==3.1.6
+MarkupSafe==3.0.4
+PyYAML==6.0.5
+markdown-it-py==4.4.0
+mdurl==0.1.2
+Pillow==13.0.0
