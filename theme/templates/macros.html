@@ -32,5 +32,5 @@
 {% endmacro %}
 
 {% macro caption(fig, tr, md, extra='') %}
-<figcaption>{{ md(tr(fig), 'figures.yml')|replace('<p>','')|replace('</p>','')|safe }} {{ extra }}</figcaption>
+<figcaption>{{ md(tr(fig), 'figures.yml')|replace('<p>','')|replace('</p>','')|safe }}{% if extra %} <span class="hint">{{ extra }}</span>{% endif %}</figcaption>
 {% endmacro %}
