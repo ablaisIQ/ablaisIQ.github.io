@@ -9,14 +9,13 @@ affiliation:   {fr: "Le groupe d’Alexandre Blais à l’Institut quantique, Un
 # Home
 play:          {fr: Lecture, en: Play}
 pause:         {fr: Pause, en: Pause}
-time:          {fr: Temps, en: Time}
-lose_photon:   {fr: Perdre un photon, en: Lose a photon}
-photons_lost:  {fr: "Photons perdus :", en: "Photons lost:"}
-coherent:      {fr: État cohérent, en: Coherent state}
-cat2:          {fr: Chat à 2 pattes, en: 2-legged cat}
-cat3:          {fr: Chat à 3 pattes, en: 3-legged cat}
-cat4:          {fr: Chat à 4 pattes, en: 4-legged cat}
-between:       {fr: Entre deux chats, en: Between cats}
+qubit:         {fr: "Qubit :", en: "Qubit:"}
+prepared_in:   {fr: État initial du qubit, en: Initial state of the qubit}
+ready:         {fr: Prêt, en: Ready}
+measuring:     {fr: Mesure en cours…, en: Measuring…}
+result:        {fr: "Résultat :", en: "Result:"}
+runs:          {fr: Probabilité de trouver le qubit dans |1⟩ en fonction du temps. Une ligne par mesure., en: Probability of finding the qubit in |1⟩ against time. One line per measurement.}
+coupling:      {fr: Couplage, en: Coupling}
 our_research:  {fr: Notre recherche, en: Our research}
 panels_hint:   {fr: Glissez le curseur sur un panneau pour en varier le paramètre., en: Move across a panel to vary its parameter.}
 the_people:    {fr: Des gens de partout, à Sherbrooke, en: People from all over, in Sherbrooke}

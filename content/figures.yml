@@ -1,9 +1,9 @@
 # Captions of the live figures. HTML is allowed: <i>x</i>, <sub>…</sub>, <sup>…</sup>
 # [text](@key) links to a paper, as everywhere else.
 
-wigner:
-  fr: Fonction de Wigner <i>W</i>(<i>x</i>, <i>p</i>) d’un résonateur micro-ondes. Un état cohérent de cinq photons évolue sous l’hamiltonien Kerr <i>H</i> = (<i>ħK</i>/2) <i>a</i><sup>†2</sup><i>a</i><sup>2</sup>. À <i>Kt</i> = 2π/<i>q</i>, il devient un chat de Schrödinger à <i>q</i> pattes. Bleu, positif; rouge, négatif. Calculée en direct dans votre navigateur.
-  en: Wigner function <i>W</i>(<i>x</i>, <i>p</i>) of a microwave resonator. A five-photon coherent state evolves under the Kerr Hamiltonian <i>H</i> = (<i>ħK</i>/2) <i>a</i><sup>†2</sup><i>a</i><sup>2</sup>. At <i>Kt</i> = 2π/<i>q</i> it becomes a <i>q</i>-legged Schrödinger cat. Blue is positive, red is negative. Computed live in your browser.
+measurement:
+  fr: "Lecture dispersive d’un qubit par un résonateur qui se remplit de sept photons. La fonction de Wigner du champ micro-ondes se sépare en deux collines, bleue si le qubit est dans |0⟩, rouge s’il est dans |1⟩. À mesure que le signal bruité arrive, l’une des deux l’emporte. Courbes au sol : trajet du champ quand le résonateur se remplit (trait plein) et se vide (tirets). Chaque ligne du graphique est une mesure simulée : la probabilité de |1⟩, compte tenu du signal reçu jusque-là. À droite, le nombre de fois où chaque résultat est sorti. Cette méthode [proposée en 2004](@Blais2004cavity) sert aujourd’hui à lire les qubits supraconducteurs, et chaque mesure suit une [trajectoire quantique](@Gambetta2008quantum). Efficacité du détecteur, 20 %."
+  en: "Dispersive readout of a qubit through a resonator that fills with seven photons. The Wigner function of the microwave field splits into two hills, blue if the qubit is in |0⟩ and red if it is in |1⟩. As the noisy signal comes in, one of them wins. Curves on the floor: path of the field as the resonator fills (solid) and empties (dashed). Each line of the graph is one simulated measurement: the probability of |1⟩, given the signal so far. On the right, how many times each result came up. This method, [proposed in 2004](@Blais2004cavity), is how superconducting qubits are read out today, and each run follows a [quantum trajectory](@Gambetta2008quantum). Detector efficiency, 20%."
 
 panels:
   fr: Quatre thèmes, quatre calculs. (a) Niveaux d’énergie d’un qubit de charge devenant transmon. (b) Lecture dispersive. (c) Dédoublement de Rabi du vide. (d) Deux spins couplés par un résonateur.

@@ -81,34 +81,31 @@ input[type=range]::-moz-range-track { height: 2px; background: var(--ink); }
 input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; margin-top: -9px; border-radius: 50%; background: var(--r4); border: 3px solid var(--zero); box-shadow: 0 0 0 1.5px var(--r4); }
 input[type=range]::-moz-range-thumb { width: 15px; height: 15px; border-radius: 50%; background: var(--r4); border: 3px solid var(--zero); box-shadow: 0 0 0 1.5px var(--r4); }
 
-/* home: the Wigner function */
+/* home: the measurement of a qubit */
 .hero { position: relative; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); grid-template-rows: 1fr auto; min-height: max(660px, calc(100svh - 86px)); max-width: 1480px; margin: 0 auto; padding: 0 var(--pad) 36px; }
-#wigner { position: absolute; left: 50%; top: -86px; width: 100vw; max-width: none; height: calc(100% + 86px); transform: translateX(-50%); touch-action: pan-y; cursor: grab; }
-#wigner:active { cursor: grabbing; }
+#field { position: absolute; left: 50%; top: -86px; width: 100vw; max-width: none; height: calc(100% + 86px); transform: translateX(-50%); touch-action: pan-y; cursor: grab; }
+#field:active { cursor: grabbing; }
 .hero-text { position: relative; pointer-events: none; padding-top: clamp(24px, 5vh, 64px); grid-column: 1; }
 .hero-text h1 { max-width: 9.5em; font-size: clamp(42px, 5.7vw, 92px); }
 .hero-text p { margin-top: 22px; font-size: 18px; max-width: 34ch; }
 .hero-fig { position: relative; grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 24px clamp(32px, 6vw, 96px); align-items: end; pointer-events: none; }
 .hero-fig figcaption { max-width: 62ch; order: -1; }
-.hero-fig .clock, .hero-fig a { pointer-events: auto; }
-.clock-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 20px; }
-.clock output { font: italic 500 25px/1.2 var(--serif); }
-.clock .buttons { display: flex; gap: 8px; }
-.clock .buttons button { background: var(--zero); border: 1.5px solid var(--ink); padding: 6px 13px; font-size: 15px; font-weight: 600; }
-.clock .buttons button:hover { background: var(--ink); color: var(--zero); }
-.clock input { margin-top: 8px; display: block; }
-.ticks { position: relative; height: 26px; margin-inline: 10px; }
-.ticks button { position: absolute; left: calc(var(--t) * 100%); transform: translateX(-50%); background: none; border: 0; padding: 0 5px; font: 400 17px/26px var(--serif); }
-.ticks button::before { content: ""; position: absolute; left: 50%; top: -9px; height: 7px; border-left: 1.5px solid var(--ink); }
-.ticks button:hover { color: var(--r4); }
-.clock .axis { font: 400 16px/1.2 var(--serif); text-align: center; }
+.hero-fig .controls, .hero-fig a { pointer-events: auto; }
+.controls-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; }
+#state { flex: 1; white-space: nowrap; font: italic 500 25px/1.2 var(--serif); }
+.states { display: flex; align-items: center; gap: 8px; font: 400 18px/1.4 var(--serif); }
+.controls button { background: var(--zero); border: 1.5px solid var(--ink); padding: 6px 13px; font-size: 15px; font-weight: 600; }
+.controls button:hover, .controls [aria-pressed=true] { background: var(--ink); color: var(--zero); }
+#runs { width: 100%; height: 146px; margin: 10px 0 2px; }
+.controls .knob { grid-template-columns: auto 1fr; }
 @media (max-width: 1000px) {
   .hero { display: flex; flex-direction: column; min-height: 0; padding-bottom: 0; }
-  #wigner { position: static; order: 1; transform: none; width: calc(100% + 2 * var(--pad)); margin: -28px calc(-1 * var(--pad)) 0; height: min(92vw, 560px); }
+  #field { position: static; order: 1; transform: none; width: calc(100% + 2 * var(--pad)); margin: -28px calc(-1 * var(--pad)) 0; height: min(92vw, 560px); }
   .hero-text { padding-top: 20px; }
   .hero-fig { order: 2; display: block; }
   .hero-fig figcaption { margin-top: 20px; }
 }
+@media (max-width: 600px) { .states { order: 1; width: 100%; } }
 
 /* home: the rest */
 .hero + .wrap { margin-top: var(--gap); }

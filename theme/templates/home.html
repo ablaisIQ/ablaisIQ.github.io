@@ -2,29 +2,26 @@
 {% set home = site.text.home %}
 {% block main %}
 <section class="hero" id="hero">
-  <canvas id="wigner" role="img" aria-label="{{ tr(site.figures.wigner)|striptags }}"></canvas>
+  <canvas id="field" role="img" aria-label="{{ tr(site.figures.measurement)|striptags }}"></canvas>
   <div class="hero-text">
     <h1>{{ tr(cfg.name) }}</h1>
     <p>{{ w('affiliation') }}</p>
   </div>
   <figure class="hero-fig">
-    <div class="clock" data-words='{{ {"1": w("coherent"), "2": w("cat2"), "3": w("cat3"), "4": w("cat4"), "0": w("between"), "play": w("play"), "pause": w("pause")}|tojson }}'>
-      <div class="clock-head">
-        <output id="state">{{ w('cat2') }}</output>
-        <span class="buttons">
-          <button type="button" id="jump">{{ w('lose_photon') }}</button>
-          <button type="button" id="play" aria-pressed="false">{{ w('pause') }}</button>
+    <div class="controls" data-words='{{ {"ready": w("ready"), "measuring": w("measuring"), "result": w("result"), "play": w("play"), "pause": w("pause")}|tojson }}'>
+      <div class="controls-head">
+        <output id="state" aria-live="off">{{ w('measuring') }}</output>
+        <span class="states" role="group" aria-label="{{ w('prepared_in') }}">{{ w('qubit') }}
+          <button type="button" data-prep="0" aria-pressed="false">|0⟩</button>
+          <button type="button" data-prep="0.5" aria-pressed="true">|0⟩ + |1⟩</button>
+          <button type="button" data-prep="1" aria-pressed="false">|1⟩</button>
         </span>
+        <button type="button" id="play">{{ w('pause') }}</button>
       </div>
-      <input type="range" id="time" min="0" max="1" step="0.0005" value="0.5" aria-label="{{ w('time') }}, Kt/2π">
-      <div class="ticks">
-        {% for label, v in [('0', 0), ('¼', 0.25), ('⅓', 1/3), ('½', 0.5), ('⅔', 2/3), ('¾', 0.75), ('1', 1)] %}
-        <button type="button" data-t="{{ v }}" style="--t:{{ v }}" aria-label="Kt/2π = {{ label }}">{{ label }}</button>
-        {% endfor %}
-      </div>
-      <p class="axis"><i>Kt</i>/2π</p>
+      <canvas id="runs" role="img" aria-label="{{ w('runs') }}"></canvas>
+      <label class="knob"><span>{{ w('coupling') }} <i>χ</i>/<i>κ</i> = <output id="chi-value" aria-live="off"></output></span><input type="range" id="chi" min="0.1" max="1.5" step="0.01" value="0.5"></label>
     </div>
-    {{ m.caption(1, site.figures.wigner, tr, md) }}
+    {{ m.caption(1, site.figures.measurement, tr, md) }}
   </figure>
 </section>
 
@@ -109,6 +106,6 @@
 </section>
 {% endblock %}
 {% block scripts %}
-<script src="{{ up }}static/wigner.js?{{ stamp }}" defer></script>
+<script src="{{ up }}static/readout.js?{{ stamp }}" defer></script>
 <script src="{{ up }}static/figures.js?{{ stamp }}" defer></script>
 {% endblock %}

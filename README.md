@@ -69,7 +69,7 @@ The build stops with a message if the paper or person does not exist.
 | `content/figures.yml` | Captions of the live figures |
 | `content/words.yml` | Buttons and labels |
 | `content/site.yml` | Menu, addresses, job titles, videos, quotes, partners |
-| `theme/` | Design: templates, `style.css`, and the simulations (`wigner.js`, `figures.js`) |
+| `theme/` | Design: templates, `style.css`, and the simulations (`readout.js`, `figures.js`) |
 
 ## Publish
 
