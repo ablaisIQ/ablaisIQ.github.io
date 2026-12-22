@@ -13,7 +13,7 @@
   <figure class="fig">
     <div class="plot"><canvas data-fig="{{ r.figure }}" role="img" aria-label="{{ tr(site.figures[r.figure])|striptags }}"></canvas></div>
     <div class="knobs" data-for="{{ r.figure }}"></div>
-    {{ m.caption(loop.index, site.figures[r.figure], tr, md) }}
+    {{ m.caption(site.figures[r.figure], tr, md) }}
   </figure>
 </section>
 {% endfor %}

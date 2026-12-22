@@ -31,6 +31,6 @@
 {% endif %}
 {% endmacro %}
 
-{% macro caption(n, fig, tr, md, extra='') %}
-<figcaption><b>FIG. {{ n }}.</b> {{ md(tr(fig), 'figures.yml')|replace('<p>','')|replace('</p>','')|safe }} {{ extra }}</figcaption>
+{% macro caption(fig, tr, md, extra='') %}
+<figcaption>{{ md(tr(fig), 'figures.yml')|replace('<p>','')|replace('</p>','')|safe }} {{ extra }}</figcaption>
 {% endmacro %}

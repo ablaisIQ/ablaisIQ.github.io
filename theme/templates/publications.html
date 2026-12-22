@@ -11,7 +11,7 @@
       <button type="button" data-year="{{ y }}" aria-pressed="false" aria-label="{{ y }}: {{ n }}" style="--h:{{ n / top }}"{% if not n %} disabled{% endif %}><i>{{ n or '' }}</i><b></b><span>{{ "’%02d"|format(y % 100) }}</span></button>
     {% endfor %}
     </div>
-    <figcaption><b>FIG. 1.</b> {{ w('per_year') }}</figcaption>
+    <figcaption>{{ w('per_year') }}</figcaption>
   </figure>
   <form class="filters" role="search" onsubmit="return false">
     <label><span>{{ w('search') }}</span><input type="search" id="q" autocomplete="off"></label>

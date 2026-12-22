@@ -1,4 +1,4 @@
-// FIG. 1: dispersive readout of a qubit, one measurement at a time. Units: κ = 1.
+// Home page: dispersive readout of a qubit, one measurement at a time. Units: κ = 1.
 //
 // Field:   dα/dt = -iε - (1/2 ± iχ)α while the drive is on, + for |1⟩ and - for |0⟩.
 // Signal:  dr = √η 2Re(α) dt + dW, with α the field of the state the qubit turns out to be in.
